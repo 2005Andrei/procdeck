@@ -1,0 +1,15 @@
+[Unit]
+Description=procdeck: localhost dashboard of everything running
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=@BUN@ --smol @APP@/src/cli.ts serve
+Environment=PROCDECK_PORT=@PORT@
+Restart=on-failure
+RestartSec=2
+Nice=10
+MemoryMax=200M
+
+[Install]
+WantedBy=default.target

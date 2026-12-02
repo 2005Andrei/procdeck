@@ -1,0 +1,23 @@
+{
+  "name": "procdeck",
+  "version": "0.2.0",
+  "description": "Lightweight localhost dashboard + CLI for everything running on your machine",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "procdeck": "src/cli.ts"
+  },
+  "scripts": {
+    "dev": "vite --config ui/vite.config.ts",
+    "build": "vite build --config ui/vite.config.ts",
+    "serve": "bun --smol src/cli.ts serve"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/bun": "^1.4.5",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^5",
+    "vite": "^8.4.0"
+  }
+}
