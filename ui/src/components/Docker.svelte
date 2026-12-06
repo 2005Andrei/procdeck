@@ -51,7 +51,7 @@
             ? "var(--green)"
             : s === "paused"
               ? "var(--amber)"
-              : "var(--faint)";
+              : "var(--line2)";
 </script>
 
 <section id="docker">
@@ -79,7 +79,7 @@
         {#if !D}
             <div class="empty">Loading…</div>
         {:else if !D.available}
-            <div class="empty">🐳 {D.error ?? "Docker not available"}</div>
+            <div class="empty">{D.error ?? "Docker not available"}</div>
         {:else if !shown.length}
             <div class="empty">
                 {D.containers.length
@@ -94,7 +94,7 @@
             </div>
             {#each groups as [project, cs] (project)}
                 {#if groups.length > 1 || project}<div class="row grp">
-                        {project ? "▦ " + project : "standalone"}
+                        {project ? "compose // " + project : "standalone"}
                     </div>{/if}
                 {#each cs as c (c.id)}
                     {@const on = c.state === "running"}
@@ -130,7 +130,7 @@
                             {#if on}<Bar
                                     value={c.mem}
                                     max={maxMem}
-                                    color="var(--cyan)"
+                                    color="var(--accent)"
                                     label={fmtB(c.mem)}
                                 />{:else}<span class="faint">—</span>{/if}
                         </div>
@@ -189,10 +189,12 @@
         min-width: 0;
     }
     .nm {
-        font-weight: 550;
+        font-weight: 500;
+        color: var(--hi);
     }
     .meta {
-        font-size: 11.5px;
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
     }
     @media (max-width: 700px) {
         .row {

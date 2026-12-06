@@ -18,7 +18,7 @@ const hash = (s: string) => {
   for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0;
   return Math.abs(h);
 };
-export const hue = (s: string) => `hsl(${hash(s) % 360} 62% 58%)`;
+export const hue = (s: string) => `hsl(${hash(s) % 360} 38% 68%)`;
 
 const KIND: Record<string, [string, string]> = {
   vite: ["Vi", "#a78bfa"],
@@ -103,15 +103,15 @@ export const DEV = new Set([
   "caddy",
 ]);
 export const TYPE_COLOR: Record<string, string> = {
-  renderer: "#a78bfa",
-  extension: "#f472b6",
-  gpu: "#22d3ee",
-  browser: "#60a5fa",
-  utility: "#fbbf24",
-  zygote: "#5d6476",
-  crashpad: "#3f4555",
+  renderer: "#b9bdf8",
+  extension: "#d8a3d9",
+  gpu: "#93c9e6",
+  browser: "#8ea4e8",
+  utility: "#e5c07b",
+  zygote: "#575a70",
+  crashpad: "#3c3f55",
 };
-export const typeColor = (t: string) => TYPE_COLOR[t.split(":")[0]] ?? "#888";
+export const typeColor = (t: string) => TYPE_COLOR[t.split(":")[0]] ?? "#8c8fa6";
 
 export function domain(u: string) {
   try {

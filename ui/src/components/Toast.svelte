@@ -32,13 +32,20 @@
         translate: -50% 0;
         background: var(--panel2);
         border: 1px solid var(--line2);
-        padding: 10px 16px;
-        border-radius: 12px;
-        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
-        font-size: 13px;
+        border-left: 2px solid var(--accent);
+        padding: 9px 16px;
+        font: 11.5px var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--hi);
+        box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.6);
         z-index: 50;
     }
+    .toast::before {
+        content: "// ";
+        color: var(--faint);
+    }
     .bad {
-        border-color: color-mix(in srgb, var(--red) 50%, transparent);
+        border-left-color: var(--red);
+        color: var(--red);
     }
 </style>

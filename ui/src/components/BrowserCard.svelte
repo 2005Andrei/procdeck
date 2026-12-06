@@ -36,15 +36,15 @@
 
 <div class="card bw">
     <div class="bh">
-        <Badge label={b.name.slice(0, 2)} color={hue(b.name)} size={40} />
+        <Badge label={b.name.slice(0, 2)} color={hue(b.name)} size={44} />
         <div class="ell">
             <div class="bn">{b.name}</div>
-            <div class="faint mono ell meta">
+            <div class="faint ell meta">
                 pid {b.pid} · {b.dataDir ?? b.exe}
             </div>
         </div>
         <div class="kpis">
-            <div class="kpi"><b>{fmtB(b.mem)}</b><span>memory (PSS)</span></div>
+            <div class="kpi"><b>{fmtB(b.mem)}</b><span>mem · pss</span></div>
             <div class="kpi"><b>{fmtCpu(b.cpu)}</b><span>cpu</span></div>
             <div class="kpi"><b>{b.procs.length}</b><span>processes</span></div>
             <div class="kpi">
@@ -79,7 +79,7 @@
             {#each b.procs as p (p.pid)}
                 <div class="line proc">
                     <span class="mono faint">{p.pid}</span>
-                    <span class="mono" style:color={typeColor(p.type)}>
+                    <span class="mono ptype" style:color={typeColor(p.type)}>
                         {p.type}
                     </span>
                     <span class="num r">{fmtCpu(p.cpu)}</span>
@@ -92,7 +92,7 @@
 
     {#if b.tabsNote}
         <div class="note">
-            ⓘ {b.tabsNote}
+            <span class="cap">note //</span> {b.tabsNote}
             {#if b.tabsSource !== "cdp" && b.name !== "Firefox"}Run <code>
                     procdeck tabs enable
                 </code>, then restart the browser.{/if}
@@ -104,7 +104,7 @@
             {#each shown as t, i (t.id)}
                 {#if windows.length > 1 && (i === 0 || shown[i - 1].window !== t.window)}
                     <div class="wsep">
-                        Window {windows.indexOf(t.window) + 1}
+                        window // 0{windows.indexOf(t.window) + 1}
                     </div>
                 {/if}
                 {@const d = domain(t.url)}
@@ -126,7 +126,7 @@
                                     max={maxHeap}
                                     label={fmtB(t.heap)}
                                 />{:else}<span class="faint mono sleep">
-                                    sleeping
+                                    zz sleeping
                                 </span>{/if}
                         {/if}
                     </div>
@@ -162,24 +162,29 @@
 <style>
     .bw {
         overflow: hidden;
-        margin-bottom: 12px;
+        margin-bottom: 6px;
     }
     .bh {
         display: flex;
         gap: 14px;
         align-items: center;
-        padding: 16px 18px;
+        padding: 16px 16px 14px;
     }
     .bn {
-        font-weight: 650;
-        font-size: 15px;
+        font-weight: 500;
+        font-size: 17px;
+        color: var(--hi);
+        letter-spacing: -0.01em;
     }
     .meta {
-        font-size: 11.5px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-top: 2px;
     }
     .kpis {
         display: flex;
-        gap: 26px;
+        gap: 30px;
         margin-left: auto;
     }
     .kpi {
@@ -188,23 +193,23 @@
         align-items: flex-end;
     }
     .kpi b {
-        font: 600 17px var(--mono);
+        font: 200 26px/1.1 var(--sans);
         letter-spacing: -0.02em;
+        color: var(--hi);
+        font-variant-numeric: tabular-nums;
     }
     .kpi span {
-        font-size: 11px;
+        font: 9.5px var(--mono);
         color: var(--faint);
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.14em;
         white-space: nowrap;
     }
     .stack {
         display: flex;
-        height: 8px;
-        border-radius: 6px;
-        overflow: hidden;
-        margin: 0 18px;
-        gap: 2px;
+        height: 6px;
+        margin: 0 16px;
+        gap: 3px;
     }
     .stack i {
         display: block;
@@ -216,9 +221,11 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px 16px;
-        padding: 10px 18px 14px;
-        font-size: 12px;
+        gap: 6px 18px;
+        padding: 10px 16px 12px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
         color: var(--dim);
     }
     .legend > span {
@@ -227,25 +234,24 @@
         gap: 6px;
     }
     .legend b {
-        font: 500 12px var(--mono);
-        color: var(--text);
+        font-weight: 400;
+        color: var(--hi);
+        letter-spacing: 0.02em;
     }
     .sw {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
+        width: 6px;
+        height: 6px;
         display: inline-block;
     }
     .push {
         margin-left: auto;
     }
     .note {
-        margin: 0 18px 14px;
-        padding: 9px 12px;
-        border-radius: 10px;
+        margin: 0 16px 14px;
+        padding: 8px 12px;
         border: 1px dashed var(--line2);
         color: var(--dim);
-        font-size: 12.5px;
+        font-size: 12px;
         display: flex;
         gap: 6px;
         align-items: center;
@@ -258,7 +264,7 @@
         display: grid;
         gap: 12px;
         align-items: center;
-        padding: 7px 18px;
+        padding: 6px 16px;
         border-top: 1px solid var(--line);
     }
     .line:first-child {
@@ -274,42 +280,46 @@
         grid-template-columns: 70px minmax(0, 1fr) 90px 160px 34px;
     }
     .fav {
-        width: 20px;
-        height: 20px;
-        border-radius: 6px;
+        width: 18px;
+        height: 18px;
         display: grid;
         place-items: center;
-        font: 700 10px var(--sans);
-        color: #fff;
+        font: 500 10px var(--mono);
+        color: #12131b;
     }
     .t {
-        font-weight: 500;
+        color: var(--hi);
     }
     .u {
-        font: 12px var(--mono);
+        font: 11px var(--mono);
         color: var(--faint);
     }
+    .ptype {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
     .act {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green);
+        width: 5px;
+        height: 5px;
+        background: var(--accent);
         display: inline-block;
         margin-left: 7px;
         vertical-align: middle;
     }
     .sleep {
-        font-size: 11.5px;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
     }
     .wsep {
-        padding: 6px 18px;
-        font-size: 11px;
-        letter-spacing: 0.06em;
+        padding: 6px 16px;
+        font: 10px var(--mono);
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--faint);
-        background: var(--panel2);
+        color: var(--dim);
+        background: color-mix(in srgb, var(--bg) 35%, var(--panel));
         border-top: 1px solid var(--line);
-        font-weight: 600;
     }
     .wsep:first-child {
         border-top: 0;

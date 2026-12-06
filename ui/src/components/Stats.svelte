@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Sparkline from "./Sparkline.svelte";
+    import Ticks from "./Ticks.svelte";
     import { store } from "../lib/store.svelte.ts";
     import { fmtB } from "../lib/format.ts";
 
@@ -28,7 +28,7 @@
                 {fmtB(sys.memUsed)}<small>/ {fmtB(sys.memTotal)}</small>
             </div>
             <div class="sub">{fmtB(sys.memAvail)} available</div>
-            <Sparkline data={store.hist.mem} color="#a78bfa" />
+            <div class="spark"><Ticks data={store.hist.mem} h={18} /></div>
         </div>
         <div class="card stat">
             <div class="lbl">CPU <span class="num">{S.ncpu} cores</span></div>
@@ -36,7 +36,7 @@
             <div class="sub num">
                 load {sys.load.map((l) => l.toFixed(2)).join("  ")}
             </div>
-            <Sparkline data={store.hist.cpu} color="#22d3ee" />
+            <div class="spark"><Ticks data={store.hist.cpu} h={18} /></div>
         </div>
         <div class="card stat">
             <div class="lbl">
@@ -50,7 +50,7 @@
                 {fmtB(sys.swapUsed)}<small>/ {fmtB(sys.swapTotal)}</small>
             </div>
             <div class="sub">{sys.procs} processes</div>
-            <Sparkline data={store.hist.swap} color="#f472b6" />
+            <div class="spark"><Ticks data={store.hist.swap} h={18} /></div>
         </div>
         <div class="card stat">
             <div class="lbl">Heaviest app</div>
@@ -73,64 +73,80 @@
     .stats {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
+        gap: 6px;
         margin-bottom: 30px;
     }
     .stat {
-        padding: 16px 18px 0;
-        position: relative;
-        overflow: hidden;
-        min-height: 118px;
+        padding: 14px 16px 12px;
+        min-height: 128px;
         display: flex;
         flex-direction: column;
     }
     .lbl {
-        font-size: 11.5px;
+        font: 400 10.5px var(--mono);
         color: var(--dim);
-        font-weight: 550;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.16em;
         display: flex;
         justify-content: space-between;
     }
+    .lbl .num {
+        color: var(--faint);
+        letter-spacing: 0.08em;
+    }
     .big {
-        font: 600 26px/1.1 var(--mono);
+        font: 200 38px/1.05 var(--sans);
         letter-spacing: -0.03em;
+        color: var(--hi);
         margin-top: 8px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     .big small {
-        font-size: 13px;
+        font: 300 12px var(--mono);
         color: var(--faint);
-        font-weight: 500;
-        margin-left: 4px;
-        letter-spacing: 0;
+        margin-left: 6px;
+        letter-spacing: 0.04em;
     }
     .big.name {
-        font-family: var(--sans);
-        font-size: 22px;
+        font-size: 30px;
         letter-spacing: -0.02em;
     }
     .sub {
-        font-size: 12px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
         color: var(--faint);
-        margin-top: 3px;
+        margin-top: 4px;
+    }
+    .spark {
+        margin-top: auto;
+        padding-top: 10px;
     }
     .meter {
-        height: 4px;
-        border-radius: 4px;
-        background: var(--line);
-        overflow: hidden;
-        margin-top: 10px;
+        height: 6px;
+        margin-top: auto;
+        display: flex;
+        gap: 3px;
+        background: radial-gradient(
+                circle at 1px 1px,
+                var(--faint) 0.75px,
+                transparent 1px
+            )
+            0 0 / 3px 3px;
     }
     .meter i {
         display: block;
         height: 100%;
-        border-radius: 4px;
-        background: var(--grad);
+        background: var(--accent);
+        box-shadow: 3px 0 0 var(--panel);
         transition: width 0.5s;
     }
     .skel {
-        height: 118px;
+        height: 128px;
+        border: 1px solid var(--line);
         border-radius: var(--r);
         background: linear-gradient(
             90deg,

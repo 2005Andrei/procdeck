@@ -104,14 +104,14 @@
         position: sticky;
         top: 0;
         z-index: 20;
-        backdrop-filter: blur(14px) saturate(1.4);
-        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--panel) 86%, transparent);
         border-bottom: 1px solid var(--line);
     }
     .wrap {
         max-width: 1440px;
         margin: 0 auto;
-        padding: 12px 24px;
+        padding: 10px 24px;
         display: flex;
         align-items: center;
         gap: 18px;
@@ -120,17 +120,17 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        font-weight: 650;
-        letter-spacing: -0.02em;
-        font-size: 15px;
+        font: 500 12px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--hi);
         white-space: nowrap;
     }
     .logo {
         width: 26px;
         height: 26px;
-        border-radius: 8px;
-        background: var(--panel2);
         border: 1px solid var(--line2);
+        border-radius: var(--r);
         display: grid;
         place-items: center;
     }
@@ -139,43 +139,55 @@
     }
     .logo i {
         display: block;
-        height: 2.5px;
-        border-radius: 2px;
-        background: var(--grad);
-        margin: 1.5px 0;
+        height: 2px;
+        background: var(--text);
+        margin: 2px 0;
+        opacity: 0.55;
+    }
+    .logo i:first-child {
+        background: var(--accent);
+        opacity: 1;
     }
     .host {
-        font-size: 12px;
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
         color: var(--faint);
-        font-weight: 500;
-        margin-left: 2px;
+        font-weight: 400;
+        margin-left: 4px;
     }
     nav {
         display: flex;
-        gap: 2px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 3px;
+        border: 1px solid var(--line2);
+        border-radius: var(--r);
+        height: 30px;
     }
     nav a {
-        padding: 5px 11px;
-        border-radius: 7px;
+        padding: 0 12px;
         color: var(--dim);
-        font-weight: 520;
-        font-size: 12.5px;
+        font: 400 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
         display: flex;
-        gap: 7px;
+        gap: 8px;
         align-items: center;
-        transition: 0.15s;
+        border-bottom: 2px solid transparent;
+        transition: 0.12s;
+    }
+    nav a + a {
+        border-left: 1px solid var(--line);
     }
     nav a:hover {
-        color: var(--text);
-        background: var(--hover);
+        color: var(--hi);
+        background: var(--panel2);
+        border-bottom-color: var(--accent);
     }
     nav b {
-        font: 500 11px var(--mono);
+        font-weight: 400;
+        letter-spacing: 0.04em;
         color: var(--faint);
+    }
+    nav a:hover b {
+        color: var(--accent);
     }
     .spacer {
         flex: 1;
@@ -192,79 +204,87 @@
     }
     input {
         width: 240px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        color: var(--text);
-        font: inherit;
-        padding: 7px 34px 7px 32px;
+        height: 30px;
+        background: transparent;
+        border: 1px solid var(--line2);
+        border-radius: var(--r);
+        color: var(--hi);
+        font: 11.5px var(--mono);
+        padding: 0 32px 0 30px;
         outline: none;
         transition: 0.15s;
     }
+    input::placeholder {
+        color: var(--faint);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 10.5px;
+    }
     input:focus {
-        border-color: color-mix(in srgb, var(--violet) 55%, transparent);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--violet) 15%, transparent);
+        border-color: var(--accent);
         width: 300px;
     }
     kbd {
-        font: 500 10.5px var(--mono);
+        font: 10px var(--mono);
         color: var(--faint);
         border: 1px solid var(--line2);
-        border-bottom-width: 2px;
-        border-radius: 5px;
-        padding: 0 5px;
+        padding: 0 4px;
         position: absolute;
-        right: 9px;
+        right: 8px;
     }
     .seg {
         display: flex;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 3px;
+        border: 1px solid var(--line2);
+        border-radius: var(--r);
+        height: 30px;
     }
     .seg button {
-        padding: 4px 8px;
-        border-radius: 7px;
-        font: 500 11.5px var(--mono);
+        padding: 0 10px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
         color: var(--faint);
+        border-bottom: 2px solid transparent;
+        transition: 0.12s;
+    }
+    .seg button + button {
+        border-left: 1px solid var(--line);
+    }
+    .seg button:hover {
+        color: var(--hi);
     }
     .seg button.on {
-        background: var(--hover);
-        color: var(--text);
-        box-shadow: 0 0 0 1px var(--line2) inset;
+        background: var(--panel2);
+        color: var(--hi);
+        border-bottom-color: var(--accent);
     }
     .live {
         display: flex;
         align-items: center;
-        gap: 7px;
-        font: 500 11.5px var(--mono);
+        gap: 8px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
         color: var(--dim);
         white-space: nowrap;
     }
     .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
+        width: 6px;
+        height: 6px;
         background: var(--green);
-        animation: pulse 2s infinite;
+        animation: blink 1.6s steps(2, jump-none) infinite;
     }
     .dot.off {
-        background: var(--faint);
+        background: var(--dim);
         animation: none;
     }
     .dot.err {
         background: var(--red);
         animation: none;
     }
-    @keyframes pulse {
-        0% {
-            box-shadow: 0 0 0 0
-                color-mix(in srgb, var(--green) 60%, transparent);
-        }
-        70%,
-        100% {
-            box-shadow: 0 0 0 6px transparent;
+    @keyframes blink {
+        50% {
+            opacity: 0.25;
         }
     }
     @media (max-width: 1100px) {

@@ -81,7 +81,7 @@
                         class:on={store.sort.value === k}
                         onclick={() => (store.sort.value = k)}
                     >
-                        {label}{store.sort.value === k ? " ↓" : ""}
+                        {label}{store.sort.value === k ? " ▾" : ""}
                     </button>
                 </span>
             {/each}
@@ -110,7 +110,7 @@
                     max={maxMem}
                     color={S && a.mem / S.system.memTotal > 0.1
                         ? "var(--pink)"
-                        : "var(--violet)"}
+                        : "var(--accent)"}
                     label={fmtB(a.mem)}
                 />
                 <span>
@@ -170,7 +170,8 @@
         min-width: 0;
     }
     .nm {
-        font-weight: 550;
+        font-weight: 500;
+        color: var(--hi);
     }
     .ctag {
         margin-right: 6px;

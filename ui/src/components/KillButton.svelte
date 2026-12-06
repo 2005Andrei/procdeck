@@ -32,9 +32,9 @@
 <style>
     .armed,
     .armed:hover {
-        color: #fff;
+        color: var(--on-accent);
         background: var(--red);
         border-color: var(--red);
-        font-weight: 600;
+        font-weight: 500;
     }
 </style>

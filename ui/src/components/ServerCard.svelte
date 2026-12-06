@@ -23,7 +23,7 @@
 
 <div class="card srv" class:sys={!dev}>
     <div class="top">
-        <Badge label={k[0]} color={k[1]} />
+        <Badge label={k[0]} color={k[1]} size={32} />
         <div class="ttl">
             <div class="name ell" title={s.cmd}>{name}</div>
             <div class="path" title={s.cwd ?? s.cmd}>
@@ -58,8 +58,9 @@
     </div>
     <div class="foot">
         {#if s.pid}
-            <b>{fmtB(s.mem)}</b><span>{fmtCpu(s.cpu)}</span>
-            <span class="faint">
+            <span><i>mem</i> <b>{fmtB(s.mem)}</b></span>
+            <span><i>cpu</i> <b>{fmtCpu(s.cpu)}</b></span>
+            <span>
                 pid {s.pid}{s.children ? ` +${s.children}` : ""}
             </span>
             <div class="acts">
@@ -79,10 +80,10 @@
 <style>
     .srv {
         flex: 1;
-        padding: 14px 14px 12px;
+        padding: 14px 16px 10px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 11px;
         transition: border-color 0.15s;
         min-width: 0;
     }
@@ -90,7 +91,7 @@
         border-color: var(--line2);
     }
     .sys {
-        opacity: 0.62;
+        opacity: 0.55;
     }
     .top {
         display: flex;
@@ -103,12 +104,14 @@
         flex: 1;
     }
     .name {
-        font-weight: 600;
-        font-size: 14px;
+        font-weight: 500;
+        font-size: 15px;
         letter-spacing: -0.01em;
+        color: var(--hi);
     }
     .path {
-        font: 12px var(--mono);
+        font: 11px var(--mono);
+        margin-top: 1px;
         color: var(--faint);
         white-space: nowrap;
         overflow: hidden;
@@ -122,15 +125,21 @@
     .foot {
         display: flex;
         align-items: center;
-        gap: 14px;
-        font: 12px var(--mono);
-        color: var(--dim);
-        border-top: 1px solid var(--line);
-        padding-top: 10px;
+        gap: 16px;
+        font: 10.5px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--faint);
+        border-top: 1px dashed var(--line2);
+        padding-top: 8px;
         margin-top: auto;
     }
+    .foot i {
+        font-style: normal;
+    }
     .foot b {
-        color: var(--text);
-        font-weight: 600;
+        color: var(--hi);
+        font-weight: 400;
+        letter-spacing: 0.02em;
     }
 </style>

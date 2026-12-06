@@ -2,7 +2,7 @@
     let {
         value,
         max,
-        color = "var(--violet)",
+        color = "var(--accent)",
         label,
     }: { value: number; max: number; color?: string; label: string } = $props();
     const pct = $derived(
@@ -13,6 +13,7 @@
 <div class="bar">
     <div class="track">
         <i style:width="{pct}%" style:background={color}></i>
+        <span class="rest"></span>
     </div>
     <span class="v">{label}</span>
 </div>
@@ -21,25 +22,35 @@
     .bar {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
     }
     .track {
         flex: 1;
-        height: 5px;
-        border-radius: 5px;
-        background: var(--line);
-        overflow: hidden;
+        height: 7px;
+        display: flex;
+        gap: 3px;
         min-width: 40px;
     }
     i {
         display: block;
         height: 100%;
-        border-radius: 5px;
+        flex: none;
         transition: width 0.4s;
     }
+    .rest {
+        flex: 1;
+        background: radial-gradient(
+                circle at 1px 1px,
+                var(--faint) 0.75px,
+                transparent 1px
+            )
+            0 0 / 3px 3.5px;
+        opacity: 0.8;
+    }
     .v {
-        font: 12px var(--mono);
-        min-width: 64px;
+        font: 11.5px var(--mono);
+        min-width: 62px;
         text-align: right;
+        color: var(--hi);
     }
 </style>
